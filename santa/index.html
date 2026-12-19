@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Santa is on the line | LeREGARD</title>
+<meta name="description" content="Press play to see how Santa will manage your request.">
+<meta name="theme-color" content="#F3E1CE">
+<meta property="og:title" content="Santa is on the line">
+<meta property="og:description" content="Press play to see how Santa will manage your request.">
+<style>
+  :root{--cream-1:#F8ECDF;--cream-2:#E8D2BD;--navy:#1F2F5C;--gold:#B8893A;--ink:#2B1B12;--gray:#6E6A66}
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+    background:radial-gradient(ellipse at 50% 20%,var(--cream-1),var(--cream-2));background-attachment:fixed;
+    display:flex;flex-direction:column;align-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom));position:relative;overflow-x:hidden}
+  /* brush corners in the brand colours */
+  .brush{position:fixed;width:min(40vw,260px);height:auto;z-index:0;pointer-events:none}
+  .brush.tl{top:-6px;left:-6px}
+  .brush.br{bottom:-6px;right:-6px;transform:rotate(180deg)}
+  main{position:relative;z-index:1;width:100%;max-width:420px;text-align:center}
+  .logo{font-weight:700;font-size:clamp(34px,10vw,46px);letter-spacing:.5px;line-height:1.05;margin-top:34px}
+  .tag{display:flex;align-items:center;justify-content:center;gap:12px;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.32em;color:var(--ink);margin-top:34px}
+  .tag:before,.tag:after{content:"";height:1px;width:34px;background:var(--ink);opacity:.7}
+  .swash{display:block;margin:14px auto 0;width:150px;height:14px}
+  h1{color:var(--navy);font-size:clamp(25px,7.4vw,31px);line-height:1.15;margin:22px 0 8px}
+  .sub{font-family:Helvetica,Arial,sans-serif;font-size:15px;color:var(--gray);margin-bottom:20px}
+  .frame{position:relative;width:min(100%,292px);margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#241a14;
+    border:2px solid var(--gold);box-shadow:0 18px 40px rgba(90,58,34,.35)}
+  video{width:100%;height:100%;object-fit:cover;display:block;background:#241a14}
+  .hold{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;
+    background:linear-gradient(160deg,#2c2118,#14100c);color:#F3E6D3}
+  .hold b{font-size:24px;color:#E3B341}
+  .hold span{font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4}
+  .frame.nov .hold{display:flex}.frame.nov video{display:none}
+  .cta{display:inline-block;margin-top:26px;padding:15px 26px;border-radius:999px;background:var(--navy);color:#F8ECDF;text-decoration:none;
+    font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em}
+  .cta:active{transform:scale(.98)}
+  .small{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--gray);margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<svg class="brush tl" viewBox="0 0 400 260" aria-hidden="true"><path d="M-10 190 C90 120 180 60 300 -10 L400 -10 C300 70 190 140 90 215 Z" fill="#1F2F5C" opacity=".92"/><path d="M-10 150 C70 100 150 50 250 -10 L290 -10 C200 50 120 110 40 175 Z" fill="#C79A3F" opacity=".95"/><path d="M-10 225 C60 190 130 150 200 100 L225 112 C150 170 80 215 5 250 Z" fill="#C79A3F" opacity=".6"/></svg>
+<svg class="brush br" viewBox="0 0 400 260" aria-hidden="true"><path d="M-10 190 C90 120 180 60 300 -10 L400 -10 C300 70 190 140 90 215 Z" fill="#1F2F5C" opacity=".92"/><path d="M-10 150 C70 100 150 50 250 -10 L290 -10 C200 50 120 110 40 175 Z" fill="#C79A3F" opacity=".95"/></svg>
+<main>
+  <div class="logo">LeREGARD</div>
+  <div class="tag">ORIGINAL WALL ART</div>
+  <svg class="swash" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 10 C40 3 100 2 148 8 C100 6 45 8 2 10 Z" fill="#B8893A"/></svg>
+  <h1>Santa is on the line</h1>
+  <p class="sub">Press play and see how he handles your request.</p>
+  <div class="frame" id="frame">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="santa.mp4" type="video/mp4"></video>
+    <div class="hold"><b>Please hold</b><span>Santa is on the other line.<br>Try again in a moment.</span></div>
+  </div>
+  <a class="cta" href="https://www.etsy.com/shop/LeRegardStudio" rel="noopener">Visit LeRegardStudio on Etsy</a>
+  <p class="small">Printable wall art, AI-generated and curated by LeRegard.<br>Merry Christmas!</p>
+</main>
+<script>
+  // if the video file is not there yet, show a friendly message instead of a broken player
+  (function(){
+    var f=document.getElementById('frame'),v=document.getElementById('v');
+    function nov(){f.classList.add('nov')}
+    v.addEventListener('error',nov,true);
+    var s=v.querySelector('source'); if(s) s.addEventListener('error',nov);
+    fetch('santa.mp4',{method:'HEAD'}).then(function(r){if(!r.ok)nov()}).catch(function(){});
+  })();
+</script>
+</body>
+</html>
