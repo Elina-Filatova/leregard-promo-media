@@ -33,7 +33,9 @@
   .hold{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;background:var(--wine);color:var(--cream)}
   .hold b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px}
   .hold span{font-size:16px;font-style:italic}
-  .vid.nov .hold{display:flex}.vid.nov video{display:none}
+  .vid.nov .hold{display:flex}.vid.nov video{display:none}.vid.nov .snd{display:none}
+  .snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:9px;padding:12px 18px;border:0;border-radius:999px;background:rgba(64,0,4,.88);color:var(--cream);font:italic 700 17px Georgia,serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4);z-index:2;white-space:nowrap}
+  .snd.on{display:inline-flex}
   .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .links a{flex:1 1 150px;text-align:center;text-decoration:none;padding:13px 16px;border-radius:999px;border:2px solid var(--wine2);color:var(--wine2);font-weight:700;font-size:15px;font-style:italic}
   .links a.fill{background:var(--wine2);color:var(--cream)}
@@ -53,7 +55,8 @@
   <h1>Санта на связи</h1>
   <p class="lead">Санта уже вовсю работает над исполнением твоих новогодних желаний! Нажми Play, чтобы увидеть его в деле.</p>
   <div class="vid" id="vid">
-    <video id="v" controls loop playsinline preload="auto" poster="poster.jpg"><source src="santa.mp4" type="video/mp4"></video>
+    <video id="v" controls loop playsinline autoplay muted preload="auto" poster="poster.jpg"><source src="santa.mp4" type="video/mp4"></video>
+    <button class="snd" id="snd" type="button" aria-label="Включить звук"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndt">Включить звук</span></button>
     <div class="hold"><b>Подождите на линии</b><span>Санта сейчас на другой линии. Загляни чуть позже.</span></div>
   </div>
   <div class="links">
@@ -77,6 +80,27 @@
   function draw(){frame('hero','#F1DCC0',14,16); frame('card','#6e1417',12,14)}
   draw(); window.addEventListener('resize',draw); window.addEventListener('load',draw);
   if(window.ResizeObserver){var ro=new ResizeObserver(draw); ro.observe(document.getElementById('hero')); ro.observe(document.getElementById('card'))}
+  // autoplay: browsers only allow sound after a tap, so: try with sound, otherwise start muted and ask for one tap
+  (function(){
+    var v=document.getElementById('v'),b=document.getElementById('snd'),t=document.getElementById('sndt');
+    function hide(){b.classList.remove('on')}
+    function show(txt){t.textContent=txt; b.classList.add('on')}
+    function unmute(){v.muted=false; v.volume=1; var p=v.play(); if(p&&p.catch)p.catch(function(){}); hide()}
+    b.addEventListener('click',unmute);
+    v.addEventListener('volumechange',function(){if(!v.muted)hide()});
+    // the first tap anywhere on the page also switches the sound on
+    ['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function h(e){if(v.muted&&!document.getElementById('vid').classList.contains('nov')){unmute()} document.removeEventListener(ev,h)},{passive:true})});
+    function start(){
+      v.muted=false;
+      var p=(location.search.indexOf('nosound')>-1)?Promise.reject():v.play();   // ?nosound simulates a browser that blocks sound autoplay (for testing)
+      if(!p||!p.then){return}
+      p.then(function(){hide()}).catch(function(){
+        v.muted=true;
+        var q=v.play(); if(q&&q.then){q.then(function(){show('Включить звук')}).catch(function(){show('Нажми Play')})} else {show('Включить звук')}
+      });
+    }
+    if(v.readyState>=2)start(); else v.addEventListener('canplay',function f(){v.removeEventListener('canplay',f);start()});
+  })();
   // if the video is not there, show a friendly message instead of a broken player
   (function(){
     var f=document.getElementById('vid'),v=document.getElementById('v');
