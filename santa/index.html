@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Санта на связи | LeREGARD</title>
 <meta name="description" content="Нажми Play, чтобы увидеть, как Санта справляется с твоими желаниями.">
-<meta name="theme-color" content="#400004">
+<meta name="theme-color" content="#F5EEE2">
 <style>
   @font-face{font-family:"Pinyon Script";src:url(assets/PinyonScript.woff2) format("woff2");font-display:swap}
   :root{--wine:#400004;--wine2:#6e1417;--cream:#F6E9D2;--parch:#FAECD5;--copper:#B67A62}
   *{box-sizing:border-box;margin:0}
   html{-webkit-text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;background:#F5EEE2;font-family:Georgia,"Times New Roman",serif;color:var(--wine2);
-    padding:14px 12px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+    padding:22px 12px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
   .panel{position:relative;width:100%;max-width:560px}
   /* ---- burgundy hero ---- */
   .hero{background:radial-gradient(ellipse at 50% 35%,#52070b 0%,var(--wine) 62%,#2f0003 100%);color:var(--cream);text-align:center;padding:44px 22px 40px;border-radius:3px}
@@ -45,11 +45,6 @@
 </style>
 </head>
 <body>
-<section class="panel hero" id="hero">
-  <img class="sprig" src="assets/sprig.png" alt="" width="470" height="150">
-  <div class="script">Merry Christmas</div>
-  <img class="logo" src="assets/logo.png" alt="LeREGARD, original wall art" width="660" height="170">
-</section>
 <section class="panel card" id="card">
   <img class="orn" src="assets/ornaments.png" alt="" width="520" height="310">
   <h1>Санта на связи</h1>
@@ -77,9 +72,9 @@
     var p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',color); p.setAttribute('stroke-width','2');
     s.appendChild(p); el.appendChild(s);
   }
-  function draw(){frame('hero','#F1DCC0',14,16); frame('card','#6e1417',12,14)}
+  function draw(){frame('card','#6e1417',12,14)}
   draw(); window.addEventListener('resize',draw); window.addEventListener('load',draw);
-  if(window.ResizeObserver){var ro=new ResizeObserver(draw); ro.observe(document.getElementById('hero')); ro.observe(document.getElementById('card'))}
+  if(window.ResizeObserver){var ro=new ResizeObserver(draw); ro.observe(document.getElementById('card'))}
   // autoplay: browsers only allow sound after a tap, so: try with sound, otherwise start muted and ask for one tap
   (function(){
     var v=document.getElementById('v'),b=document.getElementById('snd'),t=document.getElementById('sndt');
